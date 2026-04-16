@@ -1,0 +1,255 @@
+{% extends "base.html" %}
+{% block title %}Prediksi{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>{{ t('pred_title_1') }} <span class="header-gradient">{{ t('pred_title_2') }}</span></h1>
+    <p class="subtitle">{{ t('pred_subtitle') }}</p>
+</div>
+
+<!-- Model Metrics -->
+<div class="metrics-grid" style="margin-bottom: 24px;">
+    <div class="metric-item">
+        <div class="metric-val">{{ metrics.accuracy }}%</div>
+        <div class="metric-name">{{ t('metric_acc') }}</div>
+    </div>
+    <div class="metric-item">
+        <div class="metric-val">{{ metrics.precision }}%</div>
+        <div class="metric-name">{{ t('metric_prec') }}</div>
+    </div>
+    <div class="metric-item">
+        <div class="metric-val">{{ metrics.recall }}%</div>
+        <div class="metric-name">{{ t('metric_rec') }}</div>
+    </div>
+</div>
+
+<div class="prediction-layout">
+    <!-- Input Form -->
+    <div class="form-card">
+        <h3>{{ t('form_title') }}</h3>
+        <form method="POST" action="/prediction">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="Age">Age</label>
+                    <input type="number" id="Age" name="Age" value="30" min="18" max="65" required>
+                </div>
+                <div class="form-group">
+                    <label for="Gender">Gender</label>
+                    <select id="Gender" name="Gender">
+                        {% for g in options.genders %}
+                        <option value="{{ g }}">{{ g }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="MaritalStatus">Marital Status</label>
+                    <select id="MaritalStatus" name="MaritalStatus">
+                        {% for m in options.marital_statuses %}
+                        <option value="{{ m }}">{{ m }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="Department">Department</label>
+                    <select id="Department" name="Department">
+                        {% for d in options.departments %}
+                        <option value="{{ d }}">{{ d }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="JobRole">Job Role</label>
+                    <select id="JobRole" name="JobRole">
+                        {% for j in options.job_roles %}
+                        <option value="{{ j }}">{{ j }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="EducationField">Education Field</label>
+                    <select id="EducationField" name="EducationField">
+                        {% for e in options.education_fields %}
+                        <option value="{{ e }}">{{ e }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="Education">Education Level (1-5)</label>
+                    <input type="number" id="Education" name="Education" value="3" min="1" max="5">
+                </div>
+                <div class="form-group">
+                    <label for="BusinessTravel">Business Travel</label>
+                    <select id="BusinessTravel" name="BusinessTravel">
+                        {% for b in options.business_travel %}
+                        <option value="{{ b }}">{{ b }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="MonthlyIncome">Monthly Income ($)</label>
+                    <input type="number" id="MonthlyIncome" name="MonthlyIncome" value="5000" min="1000" max="20000">
+                </div>
+                <div class="form-group">
+                    <label for="DailyRate">Daily Rate</label>
+                    <input type="number" id="DailyRate" name="DailyRate" value="800" min="100" max="1500">
+                </div>
+                <div class="form-group">
+                    <label for="HourlyRate">Hourly Rate</label>
+                    <input type="number" id="HourlyRate" name="HourlyRate" value="65" min="30" max="100">
+                </div>
+                <div class="form-group">
+                    <label for="MonthlyRate">Monthly Rate</label>
+                    <input type="number" id="MonthlyRate" name="MonthlyRate" value="15000" min="2000" max="27000">
+                </div>
+                <div class="form-group">
+                    <label for="OverTime">OverTime</label>
+                    <select id="OverTime" name="OverTime">
+                        <option value="No">No</option>
+                        <option value="Yes">Yes</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="DistanceFromHome">Distance From Home (km)</label>
+                    <input type="number" id="DistanceFromHome" name="DistanceFromHome" value="5" min="1" max="30">
+                </div>
+                <div class="form-group">
+                    <label for="JobLevel">Job Level (1-5)</label>
+                    <input type="number" id="JobLevel" name="JobLevel" value="2" min="1" max="5">
+                </div>
+                <div class="form-group">
+                    <label for="JobInvolvement">Job Involvement (1-4)</label>
+                    <input type="number" id="JobInvolvement" name="JobInvolvement" value="3" min="1" max="4">
+                </div>
+                <div class="form-group">
+                    <label for="JobSatisfaction">Job Satisfaction (1-4)</label>
+                    <input type="number" id="JobSatisfaction" name="JobSatisfaction" value="3" min="1" max="4">
+                </div>
+                <div class="form-group">
+                    <label for="EnvironmentSatisfaction">Environment Satisfaction (1-4)</label>
+                    <input type="number" id="EnvironmentSatisfaction" name="EnvironmentSatisfaction" value="3" min="1" max="4">
+                </div>
+                <div class="form-group">
+                    <label for="RelationshipSatisfaction">Relationship Satisfaction (1-4)</label>
+                    <input type="number" id="RelationshipSatisfaction" name="RelationshipSatisfaction" value="3" min="1" max="4">
+                </div>
+                <div class="form-group">
+                    <label for="WorkLifeBalance">Work-Life Balance (1-4)</label>
+                    <input type="number" id="WorkLifeBalance" name="WorkLifeBalance" value="3" min="1" max="4">
+                </div>
+                <div class="form-group">
+                    <label for="TotalWorkingYears">Total Working Years</label>
+                    <input type="number" id="TotalWorkingYears" name="TotalWorkingYears" value="8" min="0" max="40">
+                </div>
+                <div class="form-group">
+                    <label for="YearsAtCompany">Years at Company</label>
+                    <input type="number" id="YearsAtCompany" name="YearsAtCompany" value="5" min="0" max="40">
+                </div>
+                <div class="form-group">
+                    <label for="YearsInCurrentRole">Years in Current Role</label>
+                    <input type="number" id="YearsInCurrentRole" name="YearsInCurrentRole" value="3" min="0" max="20">
+                </div>
+                <div class="form-group">
+                    <label for="YearsSinceLastPromotion">Years Since Last Promotion</label>
+                    <input type="number" id="YearsSinceLastPromotion" name="YearsSinceLastPromotion" value="1" min="0" max="15">
+                </div>
+                <div class="form-group">
+                    <label for="YearsWithCurrManager">Years With Current Manager</label>
+                    <input type="number" id="YearsWithCurrManager" name="YearsWithCurrManager" value="3" min="0" max="20">
+                </div>
+                <div class="form-group">
+                    <label for="NumCompaniesWorked">Num Companies Worked</label>
+                    <input type="number" id="NumCompaniesWorked" name="NumCompaniesWorked" value="2" min="0" max="10">
+                </div>
+                <div class="form-group">
+                    <label for="PercentSalaryHike">Percent Salary Hike</label>
+                    <input type="number" id="PercentSalaryHike" name="PercentSalaryHike" value="13" min="11" max="25">
+                </div>
+                <div class="form-group">
+                    <label for="PerformanceRating">Performance Rating (3-4)</label>
+                    <input type="number" id="PerformanceRating" name="PerformanceRating" value="3" min="3" max="4">
+                </div>
+                <div class="form-group">
+                    <label for="StockOptionLevel">Stock Option Level (0-3)</label>
+                    <input type="number" id="StockOptionLevel" name="StockOptionLevel" value="1" min="0" max="3">
+                </div>
+                <div class="form-group">
+                    <label for="TrainingTimesLastYear">Training Times Last Year</label>
+                    <input type="number" id="TrainingTimesLastYear" name="TrainingTimesLastYear" value="3" min="0" max="6">
+                </div>
+            </div>
+            <button type="submit" class="btn-predict" id="btn-predict">{{ t('btn_predict') }}</button>
+        </form>
+    </div>
+
+    <!-- Result Panel -->
+    <div>
+        {% if result %}
+        <div class="result-card">
+            {% if result.prediction == 'No' %}
+                <div class="result-icon icon-stay">&#10003;</div>
+                <div class="result-label">{{ t('res_result') }}</div>
+                <div class="result-value result-stay">{{ t('res_stay_val') }}</div>
+            {% else %}
+                <div class="result-icon icon-leave">&#10007;</div>
+                <div class="result-label">{{ t('res_result') }}</div>
+                <div class="result-value result-leave">{{ t('res_leave_val') }}</div>
+            {% endif %}
+
+            <div class="probability-bars">
+                <div class="prob-row">
+                    <span class="prob-label">{{ t('res_stay_lbl') }}</span>
+                    <div class="prob-bar-bg">
+                        <div class="prob-bar stay" style="width: {{ result.probability_stay }}%"></div>
+                    </div>
+                    <span class="prob-percent result-stay">{{ result.probability_stay }}%</span>
+                </div>
+                <div class="prob-row">
+                    <span class="prob-label">{{ t('res_leave_lbl') }}</span>
+                    <div class="prob-bar-bg">
+                        <div class="prob-bar leave" style="width: {{ result.probability_leave }}%"></div>
+                    </div>
+                    <span class="prob-percent result-leave">{{ result.probability_leave }}%</span>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="result-card">
+            <div class="result-icon icon-stay">?</div>
+            <div class="result-label" style="margin-bottom: 12px;">{{ t('res_no_pred') }}</div>
+            <p style="color: var(--text-muted); font-size: 0.84rem; line-height: 1.7;">
+                {{ t('res_help_1') }}
+                <strong style="color: var(--accent-green);">"{{ t('btn_predict') }}"</strong>
+                {{ t('res_help_2') }}
+            </p>
+            <p style="color: var(--text-muted); font-size: 0.78rem; margin-top: 18px;">
+                {{ t('res_model') }} <strong>Random Forest</strong> (200 {{ t('res_estimators') }})<br>
+                {{ t('res_acc_lbl') }} <strong style="color: var(--accent-green);">{{ metrics.accuracy }}%</strong>
+            </p>
+        </div>
+        {% endif %}
+
+        <!-- Top Features -->
+        <div class="form-card" style="margin-top: 18px;">
+            <h3>{{ t('feat_title') }}</h3>
+            <div style="margin-top: 14px;">
+                {% set max_imp = metrics.feature_importance.values() | list | first %}
+                {% for feat, imp in metrics.feature_importance.items() %}
+                {% if loop.index <= 8 %}
+                <div class="feature-bar-row">
+                    <span class="feature-name">{{ feat }}</span>
+                    <div class="feature-bar-bg">
+                        {% if max_imp > 0 %}
+                        <div class="feature-bar-fill" style="width: {{ (imp / max_imp * 100) | round }}%;"></div>
+                        {% else %}
+                        <div class="feature-bar-fill" style="width: 0%;"></div>
+                        {% endif %}
+                    </div>
+                    <span class="feature-pct">{{ "%.1f" | format(imp * 100) }}%</span>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

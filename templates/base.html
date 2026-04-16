@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HR Analytics Employee Attrition Dashboard — Interactive analysis and ML prediction for employee retention.">
+    <title>{% block title %}HR Analytics{% endblock %} — Employee Attrition</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Plotly.js -->
+    <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Mobile Toggle -->
+    <button class="mobile-toggle" id="mobileToggle" onclick="toggleSidebar()">&#9776;</button>
+
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <h2>HR Analytics</h2>
+                <div class="brand-sub">{{ t('brand_sub') }}</div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="/" class="nav-item {% if request.path == '/' %}active{% endif %}" id="nav-dashboard">
+                    <span class="nav-icon">&#9632;</span>
+                    {{ t('nav_dashboard') }}
+                </a>
+                <a href="/analysis" class="nav-item {% if request.path == '/analysis' %}active{% endif %}" id="nav-analysis">
+                    <span class="nav-icon">&#9650;</span>
+                    {{ t('nav_analysis') }}
+                </a>
+                <a href="/prediction" class="nav-item {% if request.path == '/prediction' %}active{% endif %}" id="nav-prediction">
+                    <span class="nav-icon">&#9670;</span>
+                    {{ t('nav_prediction') }}
+                </a>
+                <a href="/data" class="nav-item {% if request.path == '/data' %}active{% endif %}" id="nav-data">
+                    <span class="nav-icon">&#9776;</span>
+                    {{ t('nav_data') }}
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="lang-switch" style="margin-bottom: 20px; text-align: center;">
+                    <a href="/set_lang/en" class="btn-lang {% if current_lang == 'en' %}active{% endif %}" style="display:inline-block; padding: 4px 8px; border-radius:4px; font-size:12px; margin:0 4px; border:1px solid rgba(255,255,255,0.2); text-decoration:none; color:var(--text-sidebar-muted); transition: all 0.2s; {% if current_lang == 'en' %}background:var(--accent-green);color:white;border-color:var(--accent-green);{% endif %}">EN</a>
+                    <a href="/set_lang/id" class="btn-lang {% if current_lang == 'id' %}active{% endif %}" style="display:inline-block; padding: 4px 8px; border-radius:4px; font-size:12px; margin:0 4px; border:1px solid rgba(255,255,255,0.2); text-decoration:none; color:var(--text-sidebar-muted); transition: all 0.2s; {% if current_lang == 'id' %}background:var(--accent-green);color:white;border-color:var(--accent-green);{% endif %}">ID</a>
+                </div>
+                <p>Powered by Flask &amp; Plotly</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        document.addEventListener('click', function(e) {
+            var sidebar = document.getElementById('sidebar');
+            var toggle = document.getElementById('mobileToggle');
+            if (window.innerWidth <= 768 &&
+                !sidebar.contains(e.target) &&
+                !toggle.contains(e.target) &&
+                sidebar.classList.contains('open')) {
+                sidebar.classList.remove('open');
+            }
+        });
+    </script>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

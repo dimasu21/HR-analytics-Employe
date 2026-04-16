@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}{{ t('data_title_1') }} {{ t('data_title_2') }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>{{ t('data_title_1') }} <span class="header-gradient">{{ t('data_title_2') }}</span></h1>
+    <p class="subtitle">{{ t('data_subtitle_1') }} ({{ total }} {{ t('data_subtitle_2') }})</p>
+</div>
+
+<div class="table-container">
+    <!-- Toolbar -->
+    <form class="table-toolbar" method="GET" action="/data">
+        <div class="search-box">
+            <span class="search-icon">&#8981;</span>
+            <input type="text" name="search" id="searchInput"
+                   value="{{ search }}" placeholder="{{ t('search_ph') }}">
+        </div>
+        <select class="filter-select" name="department" id="deptFilter">
+            <option value="">{{ t('opt_all_dept') }}</option>
+            {% for dept in departments %}
+            <option value="{{ dept }}" {% if dept_filter == dept %}selected{% endif %}>{{ dept }}</option>
+            {% endfor %}
+        </select>
+        <select class="filter-select" name="attrition" id="attritionFilter">
+            <option value="">{{ t('opt_all_attr') }}</option>
+            <option value="Yes" {% if attrition_filter == 'Yes' %}selected{% endif %}>{{ t('opt_attr_yes') }}</option>
+            <option value="No" {% if attrition_filter == 'No' %}selected{% endif %}>{{ t('opt_attr_no') }}</option>
+        </select>
+        <button type="submit" class="btn-filter" id="btn-filter">{{ t('btn_filter') }}</button>
+    </form>
+
+    <!-- Table -->
+    <div class="table-scroll">
+        <table class="data-table" id="dataTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    {% for col in columns %}
+                    <th>{{ col }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                <tr>
+                    <td>{{ (page - 1) * 20 + loop.index }}</td>
+                    {% for col in columns %}
+                    <td {% if col == 'Attrition' %}
+                        class="{% if row[col] == 'Yes' %}attrition-yes{% else %}attrition-no{% endif %}"
+                    {% endif %}>
+                        {{ row[col] }}
+                    </td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+        <div class="pagination-info">
+            {{ t('page_info_1') }} {{ page }} {{ t('page_info_2') }} {{ total_pages }} ({{ total }} {{ t('page_info_3') }})
+        </div>
+        <div class="pagination-buttons">
+            {% if page > 1 %}
+            <a class="page-btn" href="/data?page=1&search={{ search }}&department={{ dept_filter }}&attrition={{ attrition_filter }}">&laquo; {{ t('page_first') }}</a>
+            <a class="page-btn" href="/data?page={{ page - 1 }}&search={{ search }}&department={{ dept_filter }}&attrition={{ attrition_filter }}">&lsaquo; Prev</a>
+            {% else %}
+            <span class="page-btn disabled">&laquo; {{ t('page_first') }}</span>
+            <span class="page-btn disabled">&lsaquo; Prev</span>
+            {% endif %}
+
+            {% set start_page = [1, page - 2] | max %}
+            {% set end_page = [total_pages, page + 2] | min %}
+            {% for p in range(start_page, end_page + 1) %}
+            <a class="page-btn {% if p == page %}active{% endif %}"
+               href="/data?page={{ p }}&search={{ search }}&department={{ dept_filter }}&attrition={{ attrition_filter }}">{{ p }}</a>
+            {% endfor %}
+
+            {% if page < total_pages %}
+            <a class="page-btn" href="/data?page={{ page + 1 }}&search={{ search }}&department={{ dept_filter }}&attrition={{ attrition_filter }}">Next &rsaquo;</a>
+            <a class="page-btn" href="/data?page={{ total_pages }}&search={{ search }}&department={{ dept_filter }}&attrition={{ attrition_filter }}">{{ t('page_last') }} &raquo;</a>
+            {% else %}
+            <span class="page-btn disabled">Next &rsaquo;</span>
+            <span class="page-btn disabled">{{ t('page_last') }} &raquo;</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>{{ t('dash_overview') }} <span class="header-gradient">{{ t('dash_title') }}</span></h1>
+    <p class="subtitle">{{ t('dash_subtitle') }}</p>
+</div>
+
+<!-- KPI Cards -->
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-label">{{ t('kpi_total') }}</div>
+        <div class="kpi-value">{{ kpis.total }}</div>
+        <div class="kpi-footer">{{ t('kpi_total_desc') }}</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">{{ t('kpi_attr_rate') }}</div>
+        <div class="kpi-value">{{ kpis.attrition_rate }}%</div>
+        <div class="kpi-footer">
+            <span class="kpi-badge badge-danger">{{ kpis.attrition_count }} {{ t('kpi_attr_left') }}</span>
+        </div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">{{ t('kpi_avg_age') }}</div>
+        <div class="kpi-value">{{ kpis.avg_age }}</div>
+        <div class="kpi-footer">{{ t('kpi_avg_age_desc') }}</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">{{ t('kpi_avg_inc') }}</div>
+        <div class="kpi-value">${{ kpis.avg_income }}</div>
+        <div class="kpi-footer">{{ t('kpi_avg_inc_desc') }}</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">{{ t('kpi_avg_years') }}</div>
+        <div class="kpi-value">{{ kpis.avg_years }}</div>
+        <div class="kpi-footer">
+            <span class="kpi-badge badge-success">{{ kpis.retention_rate }}% {{ t('kpi_retention') }}</span>
+        </div>
+    </div>
+</div>
+
+<!-- Charts -->
+<div class="chart-grid">
+    <div class="chart-card">
+        <div id="chart1"></div>
+    </div>
+    <div class="chart-card">
+        <div id="chart2"></div>
+    </div>
+    <div class="chart-card">
+        <div id="chart3"></div>
+    </div>
+    <div class="chart-card full-width">
+        <div id="chart4"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    var config = {responsive: true, displayModeBar: false};
+
+    var c1 = JSON.parse('{{ charts.chart1 | safe }}');
+    var c2 = JSON.parse('{{ charts.chart2 | safe }}');
+    var c3 = JSON.parse('{{ charts.chart3 | safe }}');
+    var c4 = JSON.parse('{{ charts.chart4 | safe }}');
+
+    Plotly.newPlot('chart1', c1.data, c1.layout, config);
+    Plotly.newPlot('chart2', c2.data, c2.layout, config);
+    Plotly.newPlot('chart3', c3.data, c3.layout, config);
+    Plotly.newPlot('chart4', c4.data, c4.layout, config);
+</script>
+{% endblock %}

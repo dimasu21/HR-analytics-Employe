@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Analysis{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>{{ t('ana_title_1') }} <span class="header-gradient">{{ t('ana_title_2') }}</span></h1>
+    <p class="subtitle">{{ t('ana_subtitle') }}</p>
+</div>
+
+<div class="chart-grid">
+    <div class="chart-card">
+        <div id="chart1"></div>
+    </div>
+    <div class="chart-card">
+        <div id="chart2"></div>
+    </div>
+    <div class="chart-card">
+        <div id="chart3"></div>
+    </div>
+    <div class="chart-card">
+        <div id="chart4"></div>
+    </div>
+    <div class="chart-card">
+        <div id="chart5"></div>
+    </div>
+    <div class="chart-card">
+        <div id="chart6"></div>
+    </div>
+    <div class="chart-card">
+        <div id="chart7"></div>
+    </div>
+    <div class="chart-card full-width">
+        <div id="chart8"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    var config = {responsive: true, displayModeBar: false};
+
+    var c1 = JSON.parse('{{ charts.chart1 | safe }}');
+    var c2 = JSON.parse('{{ charts.chart2 | safe }}');
+    var c3 = JSON.parse('{{ charts.chart3 | safe }}');
+    var c4 = JSON.parse('{{ charts.chart4 | safe }}');
+    var c5 = JSON.parse('{{ charts.chart5 | safe }}');
+    var c6 = JSON.parse('{{ charts.chart6 | safe }}');
+    var c7 = JSON.parse('{{ charts.chart7 | safe }}');
+    var c8 = JSON.parse('{{ charts.chart8 | safe }}');
+
+    Plotly.newPlot('chart1', c1.data, c1.layout, config);
+    Plotly.newPlot('chart2', c2.data, c2.layout, config);
+    Plotly.newPlot('chart3', c3.data, c3.layout, config);
+    Plotly.newPlot('chart4', c4.data, c4.layout, config);
+    Plotly.newPlot('chart5', c5.data, c5.layout, config);
+    Plotly.newPlot('chart6', c6.data, c6.layout, config);
+    Plotly.newPlot('chart7', c7.data, c7.layout, config);
+    Plotly.newPlot('chart8', c8.data, c8.layout, config);
+</script>
+{% endblock %}
